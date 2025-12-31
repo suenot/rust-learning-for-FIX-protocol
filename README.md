@@ -26,6 +26,41 @@
 
 Для розничных трейдеров биржи предоставляют REST и WebSocket API.
 
+## Rust библиотеки для FIX протокола
+
+| Библиотека | Описание | FIX версии | Статус |
+|------------|----------|------------|--------|
+| [**FerrumFIX (fefix)**](https://github.com/ferrumfix/ferrumfix) | Наиболее полная реализация FIX. Парсинг, валидация, сериализация. Интеграция с Tokio. | 4.2, 4.4, 5.0 SP2 | Активная разработка |
+| [**ForgeFIX**](https://lib.rs/crates/forgefix) | Клиентская библиотека для buy-side. Оптимизирована для ордеров. | 4.2 | Стабильная |
+| [**fix-rs**](https://crates.io/crates/fix-rs) | Легковесный FIX engine. | 4.x | Минимальная |
+| [**HotFIX**](https://crates.io/keywords/fix) | Кодогенерация и derive-макросы для FIX. | 4.x | Разработка |
+
+### FerrumFIX (рекомендуется для курса)
+
+```toml
+[dependencies]
+fefix = "0.8"
+```
+
+**Возможности:**
+- Парсинг и валидация FIX сообщений
+- Множество кодировок: Tag=Value, JSON, (планируется FIXML, SBE, FAST)
+- Слоистая архитектура по модели OSI
+- Кодогенерация из FIX Dictionary
+- 429+ звёзд на GitHub, MIT/Apache 2.0 лицензия
+
+> **Примечание:** FerrumFIX ещё не достиг версии 1.0 и активно развивается.
+> В курсе мы также реализуем собственный FIX engine для глубокого понимания протокола.
+
+### Альтернативы на других языках
+
+| Язык | Библиотека | Примечание |
+|------|------------|------------|
+| C++ | [QuickFIX](https://github.com/quickfix/quickfix) | Индустриальный стандарт |
+| Java | [QuickFIX/J](https://github.com/quickfix-j/quickfixj) | Популярна в enterprise |
+| Python | [simplefix](https://github.com/da4089/simplefix) | Для прототипов |
+| Go | [quickfix/go](https://github.com/quickfixgo/quickfix) | Порт QuickFIX |
+
 ## Структура курса
 
 ### Модуль 1: Быстрый старт (4 главы)
