@@ -62,15 +62,25 @@ def read_until(sock: socket.socket, want: str, timeout: float, status: str | Non
     return seen
 
 
-def connect(host: str, port: int, wait: float) -> socket.socket:
+def logon(host: str, port: int, wait: float) -> socket.socket | None:
+    """Connect and log on, retrying until `wait` seconds pass.
+
+    Docker accepts connections on the mapped port before the JVM inside listens,
+    so early attempts may be reset; those are retried.
+    """
     deadline = time.time() + wait
     while True:
         try:
-            return socket.create_connection((host, port), timeout=5)
+            sock = socket.create_connection((host, port), timeout=5)
+            sock.sendall(encode("A", 1, [(98, "0"), (108, "30"), (141, "Y")]))
+            if any(m.get("35") == "A" for m in read_until(sock, "A", 10)):
+                return sock
+            sock.close()
         except OSError:
-            if time.time() > deadline:
-                raise
-            time.sleep(1)
+            pass
+        if time.time() > deadline:
+            return None
+        time.sleep(2)
 
 
 def main() -> int:
@@ -80,10 +90,8 @@ def main() -> int:
     ap.add_argument("--wait", type=float, default=0, help="seconds to wait for the port")
     args = ap.parse_args()
 
-    sock = connect(args.host, args.port, args.wait)
-    sock.sendall(encode("A", 1, [(98, "0"), (108, "30"), (141, "Y")]))
-    logon = [m for m in read_until(sock, "A", 10) if m.get("35") == "A"]
-    if not logon:
+    sock = logon(args.host, args.port, args.wait)
+    if sock is None:
         print("FAIL: no Logon reply")
         return 1
     print("Logon accepted")
