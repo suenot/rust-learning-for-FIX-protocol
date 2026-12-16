@@ -1,0 +1,20 @@
+name: simulator
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the FIX simulator
+        run: docker compose up -d --build fix-simulator
+      - name: Logon, order, ExecutionReport
+        run: python3 scripts/fix_smoke.py --wait 90
+      - name: Simulator logs
+        if: always()
+        run: docker compose logs fix-simulator

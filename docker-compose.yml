@@ -1,0 +1,9 @@
+services:
+  fix-simulator:
+    build: ./simulator
+    ports:
+      # Host port is configurable: FIX_SIM_PORT=9877 docker compose up -d fix-simulator
+      - "${FIX_SIM_PORT:-9876}:9876"
+    volumes:
+      - ./simulator/config:/app/config:ro
+      - ./logs:/app/logs

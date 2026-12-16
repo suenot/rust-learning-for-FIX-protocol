@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pulls the QuickFIX/J Executor example and its dependencies; the Dockerfile copies them into lib/. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>local.fix</groupId>
+  <artifactId>fix-simulator</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <dependencies>
+    <dependency>
+      <groupId>org.quickfixj</groupId>
+      <artifactId>quickfixj-examples-executor</artifactId>
+      <version>2.3.2</version>
+    </dependency>
+  </dependencies>
+</project>

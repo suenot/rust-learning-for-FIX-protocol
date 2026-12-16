@@ -65,8 +65,9 @@ services:
   fix-simulator:
     build: ./simulator
     ports:
-      - "9876:9876"
+      - "${FIX_SIM_PORT:-9876}:9876"
     volumes:
+      - ./simulator/config:/app/config:ro
       - ./logs:/app/logs
 ```
 

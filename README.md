@@ -153,20 +153,27 @@ fefix = "0.8"
 - Базовые знания Rust
 - Понимание TCP/IP
 - Docker (для симулятора)
+- Python 3.8+ (для проверки симулятора)
 
 ## Быстрый старт
 
+Главы курса пока описаны планами (`README.specify.md`), код появляется по мере написания глав. FIX-симулятор уже готов: это QuickFIX/J Executor в роли биржи. Он принимает сессии FIX 4.2 и FIX 4.4 на порту 9876 (`SenderCompID=SIMULATOR`, `TargetCompID=CLIENT`) и исполняет лимитные и рыночные ордера.
+
 ```bash
 # Клонируем репозиторий
-git clone https://github.com/user/rust-learning-for-FIX-protocol.git
+git clone https://github.com/suenot/rust-learning-for-FIX-protocol.git
 cd rust-learning-for-FIX-protocol
 
 # Запускаем симулятор
-docker-compose up -d fix-simulator
+docker compose up -d fix-simulator
 
-# Запускаем первый пример
-cargo run --example hello_fix
+# Проверяем: Logon, лимитный ордер, ExecutionReport (New, затем Filled)
+python3 scripts/fix_smoke.py --wait 60
 ```
+
+Если порт 9876 занят, задайте другой: `FIX_SIM_PORT=9877 docker compose up -d fix-simulator`, затем `python3 scripts/fix_smoke.py --port 9877`.
+
+Настройки симулятора лежат в `simulator/config/executor.cfg`: сессии, типы ордеров, цена для рыночных ордеров. После правки достаточно `docker compose restart fix-simulator`. Логи сессий пишутся в `logs/`.
 
 ## Лицензия
 
